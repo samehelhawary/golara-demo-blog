@@ -1,0 +1,18 @@
+@props(page string, ssrHead string = "", ssrBody string = "")
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+@if(ssrHead != "")
+{!! ssrHead !!}
+@else
+<title>{{ config("app.name") }}</title>
+@endif
+@viteReactRefresh
+@vite(["resources/css/app.css", "resources/js/app.jsx"])
+</head>
+<body class="font-sans antialiased">
+<div id="app" data-page="{{ page }}">{!! ssrBody !!}</div>
+</body>
+</html>
